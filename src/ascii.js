@@ -69,11 +69,7 @@ export const generateDiagonal = (columns, rows, salt = 0) => {
     const row = []
     for (let x = 0; x < columns; x++) {
       const value = (x * direction + y) % spacing
-      if (value === 0) {
-        row.push(chars[Math.floor(random() * chars.length)])
-      } else {
-        row.push(' ')
-      }
+      row.push(value === 0 ? chars[Math.floor(random() * chars.length)] : ' ')
     }
     grid.push(row)
   }
@@ -106,11 +102,7 @@ export const generateCircle = (columns, rows, salt = 0) => {
       const distance = Math.hypot(dx, dy)
       const ring = Math.floor(distance / radiusStep) % chars.length
 
-      if (distance % radiusStep < 0.5) {
-        row.push(chars[ring])
-      } else {
-        row.push(' ')
-      }
+      row.push(distance % radiusStep < 0.5 ? chars[ring] : ' ')
     }
     grid.push(row)
   }
@@ -174,11 +166,7 @@ export const generateNoise = (columns, rows, salt = 0) => {
   for (let y = 0; y < rows; y++) {
     const row = []
     for (let x = 0; x < columns; x++) {
-      if (random() < density) {
-        row.push(chars[Math.floor(random() * chars.length)])
-      } else {
-        row.push(' ')
-      }
+      row.push(random() < density ? chars[Math.floor(random() * chars.length)] : ' ')
     }
     grid.push(row)
   }
@@ -208,11 +196,7 @@ export const generateChevron = (columns, rows, salt = 0) => {
       const pattern = ((x + offset) % (width * 2)) - width
       const shouldDraw = Math.abs(pattern) === Math.abs((y % width) - width / 2)
 
-      if (shouldDraw) {
-        row.push(chars[Math.floor(random() * chars.length)])
-      } else {
-        row.push(' ')
-      }
+      row.push(shouldDraw ? chars[Math.floor(random() * chars.length)] : ' ')
     }
     grid.push(row)
   }
@@ -248,11 +232,7 @@ export const generateSpiral = (columns, rows, salt = 0) => {
       const spiral = (angle + distance * tightness) % (Math.PI * 2)
       const segment = Math.floor((spiral / (Math.PI * 2)) * chars.length)
 
-      if (Math.abs(spiral - Math.PI) < 0.3) {
-        row.push(chars[segment % chars.length])
-      } else {
-        row.push(' ')
-      }
+      row.push(Math.abs(spiral - Math.PI) < 0.3 ? chars[segment % chars.length] : ' ')
     }
     grid.push(row)
   }

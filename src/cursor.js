@@ -1,13 +1,15 @@
+const ANSI_ESCAPE = '\u{1B}'
+
 /**
  * Hide the terminal cursor.
  */
 export const hideCursor = () => {
-  process.stdout.write('\u{1B}[?25l')
+  process.stdout.write(`${ANSI_ESCAPE}[?25l`)
 }
 
 /**
  * Show the terminal cursor.
  */
 export const showCursor = () => {
-  process.stdout.write('\u{1B}[?25h')
+  process.stdout.write(`${ANSI_ESCAPE}[?25h`)
 }

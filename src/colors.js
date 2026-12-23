@@ -45,11 +45,7 @@ const applyColor = (text, color) => {
     return chalk[randomColor](text)
   }
 
-  if (colorNames.includes(color)) {
-    return chalk[color](text)
-  }
-
-  return chalk.white(text)
+  return colorNames.includes(color) ? chalk[color](text) : chalk.white(text)
 }
 
 /**

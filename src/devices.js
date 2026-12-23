@@ -21,7 +21,7 @@ export const listDevices = (type) => {
  *
  * @param {string} deviceName - Name of the device to connect to
  * @param {string} type - 'input' or 'output'
- * @returns {*} Connected device
+ * @returns {any} Connected device
  */
 export const connectToDevice = (deviceName, type) => {
   return type === 'input' ? new easymidi.Input(deviceName) : new easymidi.Output(deviceName)
